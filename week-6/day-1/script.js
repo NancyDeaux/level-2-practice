@@ -15,36 +15,51 @@ const statusText = document.getElementById("status");
 const results = document.getElementById("results");
 
 async function searchCharacters() {
-  // A template literal: backticks ` ` instead of quotes, and ${...} drops a value into the text.
-  const url = `https://rickandmortyapi.com/api/character/?name=${searchBox.value}`;
+  try {
+    const url = `https://rickandmortyapi.com/api/character/?name=${searchBox.value}`;
+    results.textContent = "";
+    statusText.textContent = "Searching...";
 
+    const response = await fetch(url);
+
+    if (response.status === 404) {
+      statusText.textContent = `No characters match "${searchBox.value}". Try "rick".`;
+      return;
+    }
+
+    if (!response.ok) {
+      statusText.textContent = `Something went wrong (status ${response.status}). Try again.`;
+      return;
+    }
+
+    const data = await response.json();
+    console.log(data);
+    statusText.textContent = "";
+
+    data.results.forEach(function (character) {
+      const item = document.createElement("li");
+      item.className = "list-group-item";
+      item.textContent = `${character.name} (${character.species}, ${character.status})`;
+      results.appendChild(item);
+    });
+  } catch (error) {
+    console.log(error);
+    statusText.textContent = "Can't reach the Rick and Morty server. Check your internet and try again.";
+  }
+}
+  // A template literal: backticks ` ` instead of quotes, and ${...} drops a value into the text.
+  
   // ---------- Step 1 goes here: clear old results + LOADING ----------
 
-  const response = await fetch(url);
-  results.textContent = "";
-  statusText.textContent = "Searching...";
-
+  
   // ---------- Step 3 goes here: EMPTY (it must come BEFORE Step 2's check) ----------
 
   // ---------- Step 2 goes here: ERROR check ----------
-if (!response.ok) {
-  statusText.textContent = `Something went wrong` (status ${response.status}). Try return;
-
-}
-  const data = await response.json();
-  console.log(data);
 
   // Step 1: #2 - Take the Searching... message away so it isn't there after you get your results
-  statusText.textContent = "";
+
 
   // SUCCESS: one list item per character
-  data.results.forEach(function (character) {
-    const item = document.createElement("li");
-    item.className = "list-group-item";
-    item.textContent = `${character.name} (${character.species}, ${character.status})`;
-    results.appendChild(item);
-  });
-}
 
 searchButton.addEventListener("click", searchCharacters);
 
