@@ -40,9 +40,9 @@ async function loadCharacters() {
     statusText.textContent = "Loading characters...";
 
     const response = await fetch(url);
-    
+
     if (!response.ok) {
-      statusText.textContent = `Something Went Wrong. Please try again later. Error: ${response.status}`
+      statusText.textContent = `Something went wrong: (status ${response.status})`;
       return;
     
     }
