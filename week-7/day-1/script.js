@@ -49,7 +49,7 @@ searchButton.addEventListener("click", searchShows);
 //   - Save favorites in localStorage as "favorites" (use JSON.stringify).
 //   - Call showFavorites().
 function addFavorite(name) {
-   favorite.push(name);
+   favorites.push(name);
    localStorage.setItem("favorites", JSON.stringify(favorites));
     showFavorites();
 }
