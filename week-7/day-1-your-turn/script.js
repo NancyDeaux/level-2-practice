@@ -36,7 +36,7 @@ async function search() {
         const name = item.title; // For books, use item.title
 
         const row = document.createElement("li");
-        row.className = "list-group-item d-flex justify-content-between align-items-center;
+        row.className = "list-group-item d-flex justify-content-between align-items-center";
         row.textContent = name;
 
         const addButton = document.createElement("button");
@@ -48,7 +48,7 @@ async function search() {
 
         row.appendChild(addButton);
         results.appendChild(row);
-    }):
+    });
 }
 searchButton.addEventListener("click", search);
 
@@ -95,3 +95,4 @@ if (saved) {
     myList = JSON.parse(saved);
 }
 showList();
+
