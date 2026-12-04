@@ -33,25 +33,62 @@ async function search() {
 
     results.textContent = "";
     items.forEach(function (item) {
-        const name = item.title; // For books, use item.title
-
-        const row = document.createElement("li");
-        row.className = "list-group-item d-flex justify-content-between align-items-center";
-        row.textContent = name;
-
-        const addButton = document.createElement("button");
-        addButton.className = "btn btn-outline-warning btn-sm";
-        addButton.textContent = "★ Add";
-        addButton.addEventListener("click", function () {
-            addToList(name);
-        });
-
-        row.appendChild(addButton);
-        results.appendChild(row);
+        results.appendChild(makeCard(item));
     });
 }
 searchButton.addEventListener("click", search);
 
+function makeCard(item) {
+        const name = item.title; // For books, use item.title
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-xl shadow p-4";
+
+        if(myList.includes(name)) {
+            card.classList.add("ring-2", "ring-amber-400");
+        }
+
+       const title = document.createElement("h2");
+       title.className = "text-lg font-semibold";
+       title.textContent = name;
+
+        const addButton = document.createElement("button");
+        addButton.className = "mt-3 text-sm border rounded-full px-3 py-1 hover:bg-amber-100";
+        addButton.textContent = "★ Add";
+        addButton.addEventListener("click", function () {
+            addToList(name);
+           card.classList.add("ring-2", "ring-amber-400");
+
+            if (item.cover_1) {
+                const picture = document.createElement("img");
+                picture.src = `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg`;
+                picture.alt = name;
+                picture.className = "w-full h-64 object-cover rounded-lg mb-3";
+                card.appendChild(picture);
+            }
+        });
+
+        card.appendChild(title);
+        card.appendChild(addButton);
+        return card;
+    }
+
+    items.forEach(function (item) {
+        results.appendChild(makeCard(item));
+});
+}
+searchButton.addEventListener("click", search);
+
+function makeCard(item) {
+    const name = item.title; // For books, use item.title
+
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-xl shadow p-4";
+
+
+
+}
+ 
        
   
 
@@ -96,3 +133,55 @@ if (saved) {
 }
 showList();
 
+const noteName = document.getElementById("note-name");
+const noteStars = document.getElementById("note-stars");
+const noteText = document.getElementById("note-text");
+const noteSaveButton = document.getElementById("note-save-btn");
+const notesBox = document.getElementById("notes");
+
+let notes = [];
+
+function saveNote() {
+    const note = {
+        name:noteName.value,
+        stars: Number(noteStars.value),
+        text: noteText.value
+    };
+
+    notes.unshift(note);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    showNotes();
+}
+
+noteSaveButton.addEventListener("click", saveNote);
+
+function showNotes() {
+    notesBox.textContent = "";
+    notes.forEach(function(note) {
+        const card = document.createElement("div");
+        card.className = "bg-whtie rounded-xl shadow p-4";
+
+        const title = document.createElement("h3");
+        title.className = "font-semibold";
+        title.textContent = note.name;
+
+        const stars = document.createElement("p");
+        stars.className = "text-amber-500";
+        stars.textContent = "★".repeat(note.stars);
+
+        const text = document.createElement("p");
+        text.className = "text-sm text-slate-500";
+        text.textContent = note.text;
+
+        card.appendChild(title);
+        card.appendChild(stars);
+        card.appendChild(text);
+        notesBox.appendChild(card);
+    });
+}
+
+const savedNotes = localStorage.getItem("notes");
+if (savedNotes) {
+    notes = JSON.parse(savedNotes);
+}
+showNotes();

@@ -10,7 +10,7 @@
 <body class="bg-amber-50 text-slate-800">
   <main class="max-w-5xl mx-auto p-6">
     <!-- Change this title to "My Reading List" or "My Favorite Actors" -->
-    <h1 class="text-3xl font-bold mb-2">My List</h1>
+    <h1 class="text-3xl font-bold mb-2">My Reading List</h1>
     <p><a href="../../index.html" class="underline">← All practice days</a></p>
 
     <div class="flex gap-2 my-4">
@@ -25,10 +25,25 @@
       <button id="clear-btn" class="text-xs underline text-slate-500">Clear my list</button>
     </section>
 
+    <section class="bg-white rounded-xl shadow p-4 mb-6">
+      <h2 class="text-lg font-semibold mb-2">📝 My notes</h2>
+      <input id="note-name" placeholder="Name" class="border rounded-lg px-3 py-2 mb-2 w-full">
+      <select id="note-stars" class="border rounded-lg px-3 py-2 mb-2">
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★</option>
+        <option value="3">★★★</option>
+        <option value="2">★★</option>
+        <option value="1">★</option>
+      </select>
+      <textarea id="note-text" placeholder="My note" class="border rounded-lg px-3 py-2 mb-2 w-full"></textarea>
+      <button id="note-save" class="bg-amber-400 font-semibold rounded-lg px-4 py-2">Save note</button>
+      <div id="notes" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4"></div>
+    </section>
+    
     <p id="status" class="font-bold mb-4"></p>
 
     <!-- Step 2: the grid classes go here -->
-    <div id="results"></div>
+    <div id="results" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
 
     <p class="text-sm mt-6">Books from <a href="https://openlibrary.org/developers/api" class="underline">Open Library</a>. Actors from <a href="https://www.tvmaze.com/api" class="underline">TVMaze</a>.</p>
   </main>
